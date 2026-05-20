@@ -85,7 +85,7 @@ def build_css(t: dict) -> str:
   --text:{t['text']};--text-light:{t['text_light']};--row-alt:{t['row_alt']};
 }}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13px;line-height:1.6}}
+body{{color-scheme:light;font-family:'IBM Plex Sans',sans-serif;background:{t['bg']};background-color:{t['bg']};color:{t['text']};font-size:13px;line-height:1.6}}
 .page-header{{background:var(--primary);color:white;padding:28px 48px 22px;border-bottom:4px solid {t['accent']}}}
 .badge{{display:inline-block;background:{t['accent2']};color:white;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:10px}}
 .page-header h1{{font-size:21px;font-weight:700}}
@@ -286,16 +286,17 @@ def convert(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>{esc_name}</title>
 {css}
 </head>
-<body>
-<div class="page-header">
-  <div class="badge">PDF → HTML</div>
-  <h1>{esc_name}</h1>
-  <div class="meta">Converted by PDF→HTML AI · Powered by Claude</div>
+<body style="background-color:{t['bg']};color:{t['text']};margin:0;padding:0;font-family:sans-serif;">
+<div class="page-header" style="background:{t['primary']};color:white;padding:28px 48px 22px;border-bottom:4px solid {t['accent']};">
+  <div class="badge" style="display:inline-block;background:{t['accent2']};color:white;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:2px;margin-bottom:10px;">PDF → HTML</div>
+  <h1 style="font-size:21px;font-weight:700;color:white;margin:0;">{esc_name}</h1>
+  <div class="meta" style="margin-top:8px;font-size:12px;color:{t['header_meta']};">Converted by PDF→HTML AI · Powered by Claude</div>
 </div>
-<div class="container">
+<div class="container" style="max-width:1200px;margin:0 auto;padding:32px 48px 60px;">
 {body}
 </div>
 </body>
